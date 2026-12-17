@@ -76,7 +76,7 @@ Apple re-signs App Store and TestFlight builds. Use the matching SDK-enabled IPA
 **1. Create an automation token (admin, once per account).** It lets the pipeline run the CLI with no password.
 
 ```bash
-approov users -add ci@yourcompany.com -automation -userName "Release pipeline" -expireAfter 1y
+approov users -add ci@example.com -automation -userName "Release pipeline" -expireAfter 1y
 ```
 
 This writes a `.tok` file with the management token. Store the token only in the CI secret store, as `APPROOV_MANAGEMENT_TOKEN`. Never log it, commit it or put it in the app. Use a separate token for each account, so that the production pipeline can reach only the production account. Plan the renewal before the token expires. If the token leaks, revoke it with `approov users -revoke <role-id>` and create a new one.

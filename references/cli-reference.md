@@ -35,7 +35,7 @@ The second form is for Command Prompt only. See [Select the role on Windows](age
 **Automation / CI (avoid interactive passwords):**
 ```bash
 # Create an automation user (admin does this once)
-approov users -add ci@your-org.com -automation -file ci.tok
+approov users -add ci@example.com -automation -file ci.tok
 
 # In CI pipeline:
 export APPROOV_MANAGEMENT_TOKEN=$(cat ci.tok)

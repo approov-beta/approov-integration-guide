@@ -14,16 +14,16 @@ Agree on the scope first. In **observe mode**, record each verdict and forward r
 
 Hold the hostname, checked path, method and user credentials constant. Use fresh test inputs for each hostname. The curl examples below isolate token checks. Supply the route's usual authentication. For binding or signature requirements, use a compatible test harness or the real app. A bare curl request cannot prove signed-request acceptance.
 
-In a private local terminal generate examples with `approov token -genExample your.api.com` and `approov token -genExample your.api.com -type invalid`. Load just the token values into local `VALID_TOKEN` and `FAIL_TOKEN` shell variables without shell history, tracing or logging. Check the expiry. Check the backend validation result alongside the HTTP status. [Approov token CLI reference](https://docs.approov.io/cli-tool-reference/debugging-monitoring-testing/#token-commands)
+In a private local terminal generate examples with `approov token -genExample api.example.com` and `approov token -genExample api.example.com -type invalid`. Load just the token values into local `VALID_TOKEN` and `FAIL_TOKEN` shell variables without shell history, tracing or logging. Check the expiry. Check the backend validation result alongside the HTTP status. [Approov token CLI reference](https://docs.approov.io/cli-tool-reference/debugging-monitoring-testing/#token-commands)
 
 ```bash
 # Token-only examples for a dedicated test route
-printf 'Approov-Token: %s\n' "${VALID_TOKEN:?}" | curl -H @- https://your.api.com/endpoint
-printf 'Approov-Token: %s\n' "${FAIL_TOKEN:?}" | curl -H @- https://your.api.com/endpoint
+printf 'Approov-Token: %s\n' "${VALID_TOKEN:?}" | curl -H @- https://api.example.com/endpoint
+printf 'Approov-Token: %s\n' "${FAIL_TOKEN:?}" | curl -H @- https://api.example.com/endpoint
 unset VALID_TOKEN FAIL_TOKEN
-curl https://your.api.com/endpoint
-curl -H "Approov-Token;" https://your.api.com/endpoint
-curl -H "Approov-Token: NO_NETWORK" https://your.api.com/endpoint
+curl https://api.example.com/endpoint
+curl -H "Approov-Token;" https://api.example.com/endpoint
+curl -H "Approov-Token: NO_NETWORK" https://api.example.com/endpoint
 ```
 
 The [curl header syntax](https://curl.se/docs/manpage.html#-H) uses a trailing semicolon to send an empty field. Check whether a gateway normalizes empty fields to missing ones. Neither input may pass.

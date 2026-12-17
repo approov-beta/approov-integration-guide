@@ -70,7 +70,7 @@ approov keyset -kid <your-key-name> -add ES256
 
 # Register the protected API endpoint with that key.
 # ALWAYS pass -keySetKID. Omitting it silently falls back to the account secret (see warning below).
-approov api -add your.api.com -keySetKID <your-key-name>
+approov api -add api.example.com -keySetKID <your-key-name>
 
 # Verify the registered APIs.
 approov api -list

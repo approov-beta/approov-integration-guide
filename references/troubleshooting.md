@@ -106,9 +106,9 @@ In the backend, decode the `arc` only after the backend verifies that Approov is
 ### 12.3 Verify a token manually
 
 ```bash
-approov token -genExample your.api.com               # valid example token
-approov token -genExample your.api.com -type invalid # intentionally invalid token
-approov token -check <token-string>                  # verify a token string directly
+approov token -genExample api.example.com               # valid example token
+approov token -genExample api.example.com -type invalid # intentionally invalid token
+approov token -check <token-string>                     # verify a token string directly
 ```
 
 Use the [verifier tests](backend-and-config.md#test-the-verifier) to compare both requests with the same authentication. Check the verifier's decision and reason for each. In observe mode, both requests may be forwarded. In an authorized enforcement test, confirm that the invalid token causes rejection for the expected reason.
@@ -116,16 +116,16 @@ Use the [verifier tests](backend-and-config.md#test-the-verifier) to compare bot
 ### 12.4 Verify account configuration is consistent
 
 ```bash
-approov whoami                       # Which account and role are active?
-approov api -list                    # Is the domain registered?
-approov pin -api your.api.com -list  # Explicit domain pins
-approov pin -getManagedTrustRoots    # Fallback when no explicit pins exist
-approov device -list                 # Check device pinning overrides
-approov policy -get                  # Is the policy appropriate for this environment?
-approov forcepass -listDevices       # Any unexpected force-passes?
-approov forcefail -listDevices       # Any unexpected force-fails?
-approov appsigncert -list            # Is the signing certificate registered?
-approov registration -list           # Is the iOS build registered?
+approov whoami                          # Which account and role are active?
+approov api -list                       # Is the domain registered?
+approov pin -api api.example.com -list  # Explicit domain pins
+approov pin -getManagedTrustRoots       # Fallback when no explicit pins exist
+approov device -list                    # Check device pinning overrides
+approov policy -get                     # Is the policy appropriate for this environment?
+approov forcepass -listDevices          # Any unexpected force-passes?
+approov forcefail -listDevices          # Any unexpected force-fails?
+approov appsigncert -list               # Is the signing certificate registered?
+approov registration -list              # Is the iOS build registered?
 ```
 
 ### 12.5 Common integration issues

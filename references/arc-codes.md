@@ -8,7 +8,7 @@ Companion to `SKILL.md`. An **ARC (Attestation Response Code)** is a claim carri
 
 - **On device:** find the `arc` value in the logged (loggable) token or device logs.
 - **CLI:** `approov token -showArcInfoCurl` (emits a curl that decodes it), or `approov token -check <token>` (decodes the `arc` if present).
-- **Backend (offline):** `approov secret -getBackendConfig out.txt` (CLI ≥ 3.6.0) returns `arcEncodingSecret` + `arcFlagMappings` so the backend decodes locally. **Only decode Approov-issued tokens.** See the 4-step logic in [troubleshooting.md §12.5m](troubleshooting.md#125m-backend-arc-decoding--only-decode-approov-issued-tokens).
+- **Backend (offline):** `approov secret -getBackendConfig out.txt` (CLI ≥ 3.6.0) returns `arcEncodingSecret` + `arcFlagMappings` so the backend decodes locally. **Only decode Approov-issued tokens.** See the 3-step logic in [troubleshooting.md §12.5m](troubleshooting.md#125m-backend-arc-decoding--only-decode-approov-issued-tokens).
 - **Mappings are account-specific:** the numeric encoding → flag mapping comes from `arcFlagMappings` (and `approov policy -getARCFlagMappings`). There is **no fixed global numeric table**. Fetch it live.
 
 ## Common ARC / rejection flags
@@ -66,9 +66,9 @@ Two limits worth knowing before you plan around this:
 
 Control per-flag behaviour with `approov policy -addRejectFlag <flag>` / `-addAnnotateFlag <flag>` (admin role). A **reject** flag invalidates the token; an **annotate** flag only records the reason in the token's `anno` claim.
 
-**Baseline reject set** (from troubleshooting §12.5m): `debug, bad-hmac, app-not-registered, cloned, emulator, ios-simulator, ios-app-on-mac, frida, frida-hook, scan-fail, tampered, zygisk`.
+**Example reject set:** `debug, bad-hmac, app-not-registered, cloned, emulator, ios-simulator, ios-app-on-mac, frida, frida-hook, scan-fail, tampered, zygisk`. Read the account's active set with `approov policy -get`.
 
 ## See also
 - Read the ARC during triage: [troubleshooting.md §12.1](troubleshooting.md#121-read-the-arc-from-the-token)
-- Backend ARC decoding (4-step): [troubleshooting.md §12.5m](troubleshooting.md#125m-backend-arc-decoding--only-decode-approov-issued-tokens)
+- Backend ARC decoding (3-step): [troubleshooting.md §12.5m](troubleshooting.md#125m-backend-arc-decoding--only-decode-approov-issued-tokens)
 - Roles for `policy` / `secret` commands: see the official CLI reference (<https://ext.approov.io/docs/latest/approov-cli-tool-reference/>)

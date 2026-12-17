@@ -12,7 +12,7 @@ Covers §6–§7: choosing the package and its 3.7.x version, upgrading from 3.5
 |---|---|---|---|---|
 | React Native (Android + iOS) | `@approov/approov-service-react-native` | `approov-service-react-native` | **3.7.0** | npm / `package.json` |
 | Flutter: HttpClient | `approov_service_flutter_httpclient` | `approov-service-flutter-httpclient` | **3.7.0** | pub.dev / `pubspec.lock` |
-| Flutter: Dio + HTTP/2 | `approov_service_flutter_dio_http2` | `approov-service-flutter-dio-http2` | 3.5.0 | pub.dev / `pubspec.lock` |
+| Flutter: Dio + HTTP/2 | `approov_service_flutter_dio_http2` | `approov-service-flutter-dio-http2` | **3.7.0** | pub.dev / `pubspec.lock` |
 | .NET MAUI | `approov-service-net-httpclient` | `approov-service-net-httpclient` | 3.5.5 | NuGet / `.csproj` |
 | Unity | `approov-service-unity` | `approov-service-unity` | 1.0 | package manifest |
 | Android: OkHttp | `io.approov:service.okhttp` | `approov-service-okhttp` | **3.7.2** | Maven Central / `build.gradle` |
@@ -218,7 +218,7 @@ Use a fresh session ID for each launch. Follow the app's privacy and retention r
 | Android okhttp, retrofit, volley, httpsurlconn, grpc (Kotlin) | `ApproovService.setServiceMutator(ApproovDefaultMessageSigning.combined(ApproovServiceMutator.ALWAYS_PROCEED))` |
 | iOS urlsession, alamofire, asynchttpclient, grpc, nsurlsession (Swift) | `ApproovService.setServiceMutator(ApproovDefaultMessageSigning.combined(decisions: .ALWAYS_PROCEED))` |
 | iOS nsurlsession (Objective-C) | `[ApproovService setServiceMutator:[ApproovDefaultMessageSigning combinedWithDecisions:ApproovAlwaysProceedMutator.shared]];` |
-| Flutter httpclient | `ApproovService.setServiceMutator(ApproovDefaultMessageSigning.combined(ApproovServiceMutator.ALWAYS_PROCEED));` |
+| Flutter httpclient, dio-http2 | `ApproovService.setServiceMutator(ApproovDefaultMessageSigning.combined(ApproovServiceMutator.ALWAYS_PROCEED));` |
 | React Native (`@approov/approov-service-react-native`) | `await ApproovService.setServiceMutatorType(ApproovService.MutatorPreset.ALWAYS_PROCEED, { signature: 'both' });` |
 | Universal packages (beta) | nothing: `ALWAYS_PROCEED` and combined signing are their defaults |
 
@@ -311,7 +311,7 @@ Confirm the **loggable token** appears after the first protected request. The lo
 adb logcat | grep -i approov
 ```
 
-Look for: `ApproovProvider: starting` · `Approov prefetch complete` · `token for <hostname>` · and (potential issues) `MITM_DETECTED` / `NO_NETWORK`.
+Look for: `ApproovProvider: starting` · `initialized on deviceID` · `token for <url>` (at `DEBUG`) · and (potential issues) `MITM_DETECTED` / `NO_NETWORK`.
 
 ```bash
 # iOS
