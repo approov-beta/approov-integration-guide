@@ -47,7 +47,7 @@ Use the [first-time workflow](SKILL.md#first-time-integration) to track the evid
 ## After the POC
 
 - **Release in observe mode.** [Compare the POC and production accounts](references/production-path.md#compare-the-two-accounts), confirm [production monitoring email delivery](references/monitoring.md#production-email-on) and test clean installs and upgrades. Use the [release checklist](references/production-and-reference.md#release-in-observe-mode).
-- **Enable blocking separately.** Review actual traffic, legacy versions, shared callers, origin access, alert thresholds and rollback. Follow the [enforcement checklist](references/production-and-reference.md#enable-blocking) and obtain the customer's approval.
+- **Enable blocking separately.** Review actual traffic, legacy versions, shared callers, origin access, alert thresholds and rollback. Follow the [enforcement checklist](references/production-and-reference.md#enable-blocking) and get sign-off from your team.
 
 ## Use with a coding agent
 
