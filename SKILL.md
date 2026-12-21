@@ -80,8 +80,8 @@ Use the [acceptance report](references/production-and-reference.md#poc-acceptanc
 Report each decision separately. Never infer readiness from the previous phase.
 
 1. **POC complete?** Show a real app flow, token delivery, expected verifier results, failure recovery and baseline comparison. Confirm POC monitoring email is off and record exceptions. State exactly what was demonstrated. A passing override leaves normal-policy attestation unverified.
-2. **Ready to release in observe mode?** Populate the [account comparison](references/production-path.md#compare-the-two-accounts) with the customer's evidence. Check the [release criteria](references/production-and-reference.md#release-in-observe-mode), including a clean install, upgrade and [confirmed production email delivery](references/monitoring.md#production-email-on). Only the production owner runs production commands.
-3. **Ready to enforce?** Check the [blocking criteria](references/production-and-reference.md#enable-blocking) against real traffic, all legitimate callers, trusted ingress, caches, legacy versions, failure alerts and rollback. Require explicit customer approval for the agreed scope before blocking. A POC can finish with release and enforcement still pending.
+2. **Ready to release in observe mode?** Populate the [account comparison](references/production-path.md#compare-the-two-accounts) with the evidence from each environment owner. Check the [release criteria](references/production-and-reference.md#release-in-observe-mode), including a clean install, upgrade and [confirmed production email delivery](references/monitoring.md#production-email-on). Only the production owner runs production commands.
+3. **Ready to enforce?** Check the [blocking criteria](references/production-and-reference.md#enable-blocking) against real traffic, all legitimate callers, trusted ingress, caches, legacy versions, failure alerts and rollback. Get explicit approval from the app owner for the agreed scope before blocking. A POC can finish with release and enforcement still pending.
 
 ## Operating guidance
 
