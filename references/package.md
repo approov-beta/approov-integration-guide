@@ -34,7 +34,7 @@ Every 3.7.x package depends on the **Approov SDK 3.7.0** (Android `io.approov:ap
 
 > **Universal packages (beta).** `io.approov:service.android`, `approov-service-ios` and
 > `@approov/approov-react-native` (one package per platform for every networking stack) are
-> 3.7.1-beta.1 pre-releases. Their repositories are under `github.com/approov-beta`. The Android
+> 3.7.2-beta.1 pre-releases. Their repositories are under `github.com/approov-beta`. The Android
 > package is on Maven Central and the React Native package is on npm. iOS uses SwiftPM or CocoaPods
 > from the GitHub repository.
 > They already ship the recommended defaults of [§6.6](#66-recommended-token-and-signing-setup-always_proceed--combined-signing).
