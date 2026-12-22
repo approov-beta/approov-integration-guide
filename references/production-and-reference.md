@@ -48,7 +48,7 @@ Complete these checks after observing production traffic. The customer chooses t
 - [ ] In an authorized blocking test, a valid request passes. Missing, empty, status-valued, invalid, failed, expired and wrong-host tokens are rejected. Missing or invalid required signatures fail independently. Verify user authentication and intended exclusions.
 - [ ] [Elevated failure alerts](monitoring.md#enable-failure-alerts-before-blocking) are enabled with both thresholds verified. The team tracks missing tokens and signature errors at the backend too.
 - [ ] The rollback owner rehearsed restoring observe mode without an app release. Record the triggers, test result and who monitors the rollout.
-- [ ] Record explicit customer approval, routes, channels, signature requirements and start time. Plan a limited first rollout and check its results before expanding. [Approov rollout guidance](https://docs.approov.io/getting-started/go-live/)
+- [ ] Record the backend owner's explicit approval, routes, channels, signature requirements and start time. Plan a limited first rollout and check its results before expanding. [Approov rollout guidance](https://docs.approov.io/getting-started/go-live/)
 
 ---
 
